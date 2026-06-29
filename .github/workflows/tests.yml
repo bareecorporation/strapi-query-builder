@@ -8,13 +8,13 @@ on:
 jobs:
   build:
 
-    runs-on: ${{ vars.LINUX_UTILITY_RUNNER || 'ubicloud-standard-4-ubuntu-2404' }}
+    runs-on: runs-on=${{ github.run_id }}/runner=4cpu-linux-x64/region=ap-northeast-1
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
       - name: Setup Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v6
         with:
           node-version: "lts/*"
       - name: Install deps
